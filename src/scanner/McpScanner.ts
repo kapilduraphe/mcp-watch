@@ -15,6 +15,7 @@ import { InputValidationScanner } from "./scanners/InputValidationScanner";
 import { ServerSpoofingScanner } from "./scanners/ServerSpoofingScanner";
 import { ToxicFlowScanner } from "./scanners/ToxicFlowScanner";
 import { PermissionScanner } from "./scanners/PermissionScanner";
+import { ConfusableUnicodeScanner } from "./scanners/ConfusableUnicodeScanner";
 
 /**
  * MCPScanner - Comprehensive security scanner for Model Context Protocol (MCP) servers
@@ -75,6 +76,7 @@ export class MCPScanner {
       const serverSpoofingScanner = new ServerSpoofingScanner();
       const toxicFlowScanner = new ToxicFlowScanner();
       const permissionScanner = new PermissionScanner();
+      const confusableUnicodeScanner = new ConfusableUnicodeScanner();
 
       // Core vulnerability scans based on documented research
       const scanResults = await Promise.all([
@@ -90,6 +92,7 @@ export class MCPScanner {
         serverSpoofingScanner.scan(tempDir.name),
         toxicFlowScanner.scan(tempDir.name),
         permissionScanner.scan(tempDir.name),
+        confusableUnicodeScanner.scan(tempDir.name),
       ]);
 
       // Flatten all vulnerabilities from all scanners
@@ -144,6 +147,7 @@ export class MCPScanner {
     const serverSpoofingScanner = new ServerSpoofingScanner();
     const toxicFlowScanner = new ToxicFlowScanner();
     const permissionScanner = new PermissionScanner();
+      const confusableUnicodeScanner = new ConfusableUnicodeScanner();
 
     // Core vulnerability scans based on documented research
     const scanResults = await Promise.all([
@@ -159,6 +163,7 @@ export class MCPScanner {
       serverSpoofingScanner.scan(projectPath),
       toxicFlowScanner.scan(projectPath),
       permissionScanner.scan(projectPath),
+      confusableUnicodeScanner.scan(projectPath),
     ]);
 
     // Flatten all vulnerabilities from all scanners
